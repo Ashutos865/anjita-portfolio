@@ -353,8 +353,10 @@ body.cu2 .curw .nibc{display:none}body.cu2 .curw .pilc{display:inline-block}
 .hero p.intro .li{font-style:normal;font-weight:500;color:#111411;letter-spacing:0;position:relative;display:inline-block;padding:0 .3em;margin:0 .1em 0 -.12em;background:var(--lime);clip-path:polygon(1% 14%,6% 6%,20% 12%,38% 5%,57% 11%,78% 4%,95% 9%,100% 18%,98% 50%,100% 84%,94% 95%,76% 90%,55% 97%,34% 92%,15% 98%,4% 91%,0 80%,2% 48%);transform:rotate(-.6deg)}
 
 html{overflow-x:clip}
-#shore{position:relative;width:100vw;margin:46px 0 0 calc(50% - 50vw);height:360px;overflow:hidden}
-#shore svg{display:block;position:absolute;left:0;top:0}
+#shore{position:relative;width:100vw;margin:46px 0 0 calc(50% - 50vw);height:450px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#shore canvas{display:block;position:absolute;top:0}
+#shore .tower,#endsea .tower{display:block;position:absolute;z-index:6;overflow:visible;pointer-events:none}
+@media(max-width:699px){#shore{height:340px}}
 #shore .wv{animation:wvm 4.8s steps(9) infinite,wvo 4.8s linear infinite;opacity:0}#shore .fw{animation:fwm 2s steps(5) infinite}@keyframes fwm{to{transform:translateX(-70px)}}@keyframes wvo{0%{opacity:0}15%{opacity:.95}80%{opacity:.8}100%{opacity:0}}
 @keyframes wvm{0%{transform:translateY(0)}100%{transform:translateY(var(--dy))}}
 #shore .foam{animation:fm 2.4s steps(3) infinite alternate}
@@ -405,7 +407,7 @@ html{overflow-x:clip}
 @media(max-width:860px){.fpm span:last-child{display:none}.lead{grid-template-columns:1fr}.lt{padding:24px 4px 18px}.lead h3{font-size:42px}.stat{border-left:0;border-top:1px solid #111411;padding:18px 4px 22px}.stat b{font-size:58px}
 .briefs{grid-template-columns:1fr}.br{min-height:0;padding:18px 16px}.briefs{gap:18px!important}.br .rd{padding-top:10px;margin-top:0}
 .sheet{padding:20px 20px 36px}.sheet h1{font-size:42px}.bd{column-count:1}.sheet .sf{font-size:21px}.astat b{font-size:42px}#art{padding:60px 10px 30px}.fp{padding:0 58px 0 14px}.sec,.sub{padding:0 52px 0 14px}}
-#ending{position:relative;width:100vw;margin:20px 0 0 calc(50% - 50vw);padding:130px 22px 0;-webkit-mask-image:linear-gradient(transparent 0,#000 120px);mask-image:linear-gradient(transparent 0,#000 120px);background:var(--forest)}
+#ending{position:relative;width:100vw;margin:20px 0 0 calc(50% - 50vw);padding:130px 22px 0;background:linear-gradient(transparent 0,var(--forest) 120px)}
 #ending .mastE{max-width:1040px;margin:0 auto 40px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(17,20,17,.35);padding:7px 2px;font:500 11px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#004a2b}
 #ending h2{margin:0;font:700 clamp(38px,7vw,76px)/1.12 'Cormorant Garamond',serif;color:#111411;letter-spacing:-.01em}
 #ending h2 .hl{font-weight:600;color:#111411;position:relative;display:inline-block;padding:0 .22em;margin:0 .04em 0 .02em;background:var(--lime);clip-path:polygon(1% 14%,6% 6%,20% 12%,38% 5%,57% 11%,78% 4%,95% 9%,100% 18%,98% 50%,100% 84%,94% 95%,76% 90%,55% 97%,34% 92%,15% 98%,4% 91%,0 80%,2% 48%);transform:rotate(-.6deg)}
@@ -426,17 +428,9 @@ html{overflow-x:clip}
 #ending .cvb{display:inline-flex;gap:10px;align-items:center;text-decoration:none;font:600 14px 'DM Sans',sans-serif;color:#111411;background:var(--accent);border-radius:14px;padding:12px 18px;box-shadow:0 4px 0 #67a721}
 #ending .cvb small{font-weight:500;opacity:.65;letter-spacing:.1em;border-left:1px solid rgba(17,20,17,.3);padding-left:10px}
 #endsea{position:relative;width:100vw;margin:46px 0 0 calc(50% - 50vw);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#endsea svg{display:block;position:absolute;left:0;top:0}
-#endsea .wv{animation:ewm 7s linear infinite,ewo 7s linear infinite;opacity:0}
-#endsea .fw{animation:efw 6s linear infinite}
-#endsea .foam{animation:efm 3.2s ease-in-out infinite alternate}
-#endsea .shim{animation:esh 3.2s ease-in-out infinite}
-#endsea .beam{animation:esh 3.6s ease-in-out infinite}
-@keyframes ewm{0%{transform:translateY(0)}100%{transform:translateY(var(--dy))}}
-@keyframes ewo{0%{opacity:0}15%{opacity:.95}80%{opacity:.8}100%{opacity:0}}
-@keyframes efw{to{transform:translateX(-70px)}}
-@keyframes efm{to{transform:translateY(-4px)}}
-@keyframes esh{50%{opacity:.3}}
+#endsea{height:450px}#endsea .tower{filter:drop-shadow(0 0 1.2px rgba(236,250,206,.75))}#endsea canvas{display:block;position:absolute;top:0}
+@media(max-width:699px){#endsea{height:340px}}
+
 #ending .under{padding:30px 0 6px}
 #ending .under p{margin:0;font:italic 600 24px/1.3 'Cormorant Garamond',serif;color:#111411}
 #ending .under em{display:block;margin-top:6px;font:500 11px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#004a2b;font-style:normal}
@@ -543,7 +537,7 @@ html{overflow-x:clip}
 #aboutview footer.col .sgn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 70px;margin-top:280px;font-size:16px;color:#004a2b;letter-spacing:.04em}
 #aboutview #sgsvg{height:190px;aspect-ratio:1711/1208}
 @media(max-width:700px){#aboutview footer.col .sgn{gap:190px 0;margin-top:76px;font-size:15px}#aboutview .sgt{flex-basis:100%;text-align:center}#aboutview #sgsvg{height:132px}}
-</style></head><body><div id="veil"></div><div id="card" role="dialog" aria-label="Contact"><button class="x" id="cx" aria-label="Close">&times;</button><div class="top"><img class="ph" src="img/anjita_cut2.png" alt="Anjita Das"><div><h4>Anjita Das</h4><div class="role">Journalist &middot; Storyteller</div></div></div><div class="ln"><b>Phone</b>+91 94345 85403</div><div class="ln"><b>Email</b>anjitadas468@gmail.com</div><a class="go" href="mailto:anjitadas468@gmail.com">Email me</a></div><div class="wrap">
+</style></head><body><div id="veil"></div><div id="card" role="dialog" aria-label="Contact"><button class="x" id="cx" aria-label="Close">&times;</button><div class="top"><img class="ph" src="img/anjita_cut2.png" alt="Anjita Das"><div><h4>Anjita Das</h4><div class="role">Journalist &middot; Storyteller</div></div></div><div class="ln"><b>Phone</b>+91 94343 85403</div><div class="ln"><b>Email</b>anjitadas468@gmail.com</div><a class="go" href="mailto:anjitadas468@gmail.com">Email me</a></div><div class="wrap">
 <svg width="0" height="0" style="position:absolute"><filter id="fuzz" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></svg><svg id="thread"><defs><linearGradient id="tower-white" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="#cdd8b8"/><stop offset=".28" stop-color="#fdfcf4"/><stop offset=".72" stop-color="#f7f8ec"/><stop offset="1" stop-color="#d2dfb9"/></linearGradient><linearGradient id="tower-green" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="#a0ba74"/><stop offset=".28" stop-color="#dce8bf"/><stop offset=".72" stop-color="#cfdfad"/><stop offset="1" stop-color="#a0ba74"/></linearGradient></defs><g id="thread-back"><path id="thread-back-edge" class="yarn-edge"/><path id="thread-back-core" class="yarn-core"/><path id="thread-back-twist" class="yarn-twist"/></g><path id="tp" fill="none" stroke="none"/><g id="thread-front"><path id="thread-front-edge" class="yarn-edge"/><path id="thread-front-core" class="yarn-core"/><path id="tp2" class="yarn-twist"/></g></svg>
 <header class="bar">
   <div class="nav-inner">
@@ -553,7 +547,7 @@ html{overflow-x:clip}
       <a href="#about">About</a>
       <a href="#work">Work</a>
     </nav>
-    <a class="nav-chat" id="chat" href="https://wa.me/919434585403?text=Hi%20Anjita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20chat%21" target="_blank" rel="noopener">
+    <a class="nav-chat" id="chat" href="https://wa.me/919434385403?text=Hi%20Anjita%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20chat%21" target="_blank" rel="noopener">
       <span>Let’s chat</span>
     </a>
   </div>
@@ -590,8 +584,8 @@ html{overflow-x:clip}
 <div class="desk"><h3>Would love to hear from you!</h3><div class="dr"></div>
 <div class="erw"><small>Email</small><a class="v" id="em" href="mailto:anjitadas468@gmail.com">anjitadas468@gmail.com</a><button class="cp" id="cpb">Copy</button></div>
 <div class="erw"><small>LinkedIn</small><a href="https://www.linkedin.com/in/anjita-das-a25554359" target="_blank" rel="noopener" class="lnk">linkedin.com/in/anjita-das-a25554359</a></div>
-<div class="erw"><small>Phone</small><a href="tel:+919434585403">+91 9434585403</a></div>
-<div class="dcv"><a class="cvb" href="#cv"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#3a332f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c3-3 6 3 9 0s6 3 9 0"/><path d="M13 9l4 4-6 7-4 1 1-4z"/><path d="M4 21c4-2 7 1 11-1"/></svg>Download CV <small>PDF</small></a></div></div>
+<div class="erw"><small>Phone</small><a href="tel:+919434385403">+91 9434385403</a></div>
+<div class="dcv"><a class="cvb" href="files/Anjita-Das-CV.pdf" download="Anjita-Das-CV.pdf"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#3a332f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c3-3 6 3 9 0s6 3 9 0"/><path d="M13 9l4 4-6 7-4 1 1-4z"/><path d="M4 21c4-2 7 1 11-1"/></svg>Download CV <small>PDF</small></a></div></div>
 <div id="endsea" aria-label="The sea. Tap for a wave."></div>
 <div class="under"><p>Between us: every good story starts at the shore.</p><em>Tap the sea, a wave is on its way.</em></div>
 <footer><div class="c1">&copy; 2026 Anjita Das</div><div class="c2">Set in Bengaluru &middot; <span id="ist2">IST</span></div><div class="pt">&mdash; Every word, pixel and stitch put together with care. &mdash;</div></footer></div>
@@ -599,72 +593,13 @@ html{overflow-x:clip}
 <div id="aboutview"><div class="ghost g1">NEWS</div><div class="ghost g2">FILED</div><div class="ghost g3">STORY</div>
 <div class="mast"><span>About</span><span>Journalism &amp; Storytelling &bull; India</span><span>Anjita Das</span></div>
 <div class="cols"><aside class="side"><div class="frame" id="abframe"><div class="win"></div><div class="pop"><img class="i1" src="img/anjita_p1.png" alt="Anjita Das"><img class="i2" src="img/anjita_p2.png" alt="Anjita Das"></div></div></aside>
-<main><div class="ey">About</div><h1>Anjita Das</h1><div class="role">Journalism and Digital Media, English Literature &middot; Bengaluru</div><p class="lead">I&#39;ve always been drawn to stories, the people behind them and the little details that often go unnoticed. I like asking questions, exploring ideas and finding creative ways to make sense of the world around me.</p><a class="cvb" href="#cv"><svg class="dd" width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#3a332f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c3-3 6 3 9 0s6 3 9 0"/><path d="M13 9l4 4-6 7-4 1 1-4z"/><path d="M4 21c4-2 7 1 11-1"/></svg>Download CV <small>PDF</small></a>
+<main><div class="ey">About</div><h1>Anjita Das</h1><div class="role">Journalism and Digital Media, English Literature &middot; Bengaluru</div><p class="lead">I&#39;ve always been drawn to stories, the people behind them and the little details that often go unnoticed. I like asking questions, exploring ideas and finding creative ways to make sense of the world around me.</p><a class="cvb" href="files/Anjita-Das-CV.pdf" download="Anjita-Das-CV.pdf"><svg class="dd" width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#3a332f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4c3-3 6 3 9 0s6 3 9 0"/><path d="M13 9l4 4-6 7-4 1 1-4z"/><path d="M4 21c4-2 7 1 11-1"/></svg>Download CV <small>PDF</small></a>
 <section><h2>Story <i>in brief</i></h2><div class="story"><p><span class="dc">I</span>&rsquo;m from <strong>Kolkata</strong> and currently pursuing a <strong>B.A. in Journalism, Digital Media and English Literature at Christ University, Bengaluru</strong>. I&rsquo;ve always been drawn to stories and the many ways they help us understand the world.</p><p>My work has taken me across media, startups, youth-led organisations and nonprofits, spanning journalism, research, digital marketing and community-building. I&rsquo;m currently a Creative Associate at <strong>TIES</strong> and work with <strong>Sangg</strong> on its brand and community. I&rsquo;ve also worked on digital campaigns at <strong>Forward</strong> and contributed to <strong>social-impact initiatives.</strong></p><p>Beyond writing and research, I love being behind a <strong>microphone</strong> and was honoured with the <strong>Oprah Winfrey Award</strong> for hosting. As a journalist, I&rsquo;m particularly interested in stories about people, places and the world around us.</p></div></section>
 <section id="xpsec"><h2>Experience </h2><div class="tick"><span>Experience &#10022; TIES &#10022; Sangg &#10022; Forward &#10022; Cannibals Media &#10022; Tare Zameen Foundation &#10022; Experience &#10022; TIES &#10022; Sangg &#10022; Forward &#10022; Cannibals Media &#10022; Tare Zameen Foundation</span></div><div class="tl" id="tl"><div class="e"><div class="n">01</div><div class="stamp lg s1" style="--r:3deg"><img src="img/logos/ties.png" alt="TIES logo"></div><small>January 2026 – Present</small><h3>TIES</h3><div class="rl">Creative Associate</div><p class="eis">Driving research-led content and digital communication for one of India&#39;s fastest-growing youth-led organisations.</p><div class="etg"><i>Content</i><i>Research</i><i>Digital Communication</i></div><div class="est"><b>300,000+</b>Audience reached through content</div><ul><li>Research and develop compelling content on geopolitics, global affairs and public policy.</li><li>Create campaigns and digital explainers that bring complex global issues to wider audiences.</li><li>Drive content planning and creative direction across the organisation&#39;s digital platforms.</li><li>Co-lead multiple TIES initiatives, helping shape their identity, content and growth.</li></ul><div class="ld"></div></div><div class="e"><div class="n">02</div><div class="stamp lg s1" style="--r:-3deg"><img src="img/logos/sangg.png" alt="Sangg logo"></div><small>June 2026 – Present</small><h3>Sangg</h3><div class="rl">Brand &amp; Community Associate</div><p class="eis">Building the brand voice and digital presence of a community platform bringing people over 50 together.</p><div class="etg"><i>Community</i><i>Brand</i><i>Growth</i></div><div class="est"><b>2M+</b>Views across social content</div><ul><li>Shape Sangg&#39;s brand voice and identity through creative ideas and digital storytelling.</li><li>Create social media content, campaigns and visual narratives that bring the brand to life.</li><li>Plan and coordinate online and offline events for the 50+ community.</li><li>Build meaningful community engagement through interactive experiences, conversations and creative initiatives.</li></ul><div class="ld"></div></div><div class="e"><div class="n">03</div><div class="stamp lg s1" style="--r:5deg"><img src="img/logos/forward.png" alt="Forward logo"></div><small>June – November 2026</small><h3>Forward</h3><div class="rl">Digital Marketing Intern</div><p class="eis">Drove digital marketing and creative campaigns for an AI-powered career guidance platform.</p><div class="etg"><i>Marketing</i><i>Brand Development</i><i>Creative Direction</i></div><ul><li>Developed digital marketing campaigns to strengthen the platform&#39;s visibility and market presence.</li><li>Conceptualised creative campaigns that connected career guidance with the needs of young audiences.</li><li>Designed social media creatives and visual content to communicate the platform&#39;s offerings.</li><li>Worked with the marketing team to bring campaign ideas from concept to execution.</li></ul><div class="ld"></div></div><div class="e"><div class="n">04</div><div class="stamp lg s1" style="--r:-4deg"><img src="img/logos/cannibals.png" alt="Cannibals Media logo"></div><small>April – May 2026</small><h3>Cannibals Media</h3><div class="rl">Digital Marketing Intern</div><p class="eis">Managed online brand reputation and strengthened digital brand presence for multiple clients.</p><div class="etg"><i>ORM</i><i>Digital Marketing</i><i>Brand Reputation</i></div><ul><li>Worked across online reputation management for multiple client accounts.</li><li>Handled review-platform content and supported day-to-day digital reputation activities.</li><li>Gained hands-on experience in managing brand presence across digital review platforms.</li></ul><div class="ld"></div></div><div class="e"><div class="n">05</div><div class="stamp lg s1" style="--r:4deg"><img src="img/logos/tarezameen.png" alt="Tare Zameen Foundation logo"></div><small>March – April 2025</small><h3>Tare Zameen Foundation</h3><div class="rl">Content Writing Intern</div><p class="eis">Created content for community-driven initiatives focused on awareness, empowerment and social change.</p><div class="etg"><i>Content Writing</i><i>Campaign Development</i><i>Women&#39;s Empowerment</i></div><ul><li>Developed content for fundraising and community initiatives, supporting campaigns focused on social impact.</li><li>Created data-driven write-ups and campaign narratives around women&#39;s empowerment, mentorship and awareness.</li><li>Translated social causes into accessible content for digital outreach and community engagement.</li></ul><div class="ld"></div></div></div></section>
 <section><h2>Beyond the Byline</h2><div class="hon"><div class="rose" style="--r:-5deg"><small>Honour</small><b>Oprah Winfrey Award</b><span>2022, New Baldwin International School, Excellence in hosting</span></div><div class="rose" style="--r:4deg;--award:var(--forest)"><small>Honour</small><b>Principal's Choice Award</b><span>2025, Mount Carmel PU College, Bengaluru, Best prefect in Humanities</span></div><div class="rose" style="--r:-3deg;--award:var(--lime-soft);--award-ink:var(--ink)"><small>Leadership</small><b>General Secretary, MESTA</b><span>2026, Media Department, Christ University</span></div><div class="rose" style="--r:5deg;--award:var(--accent-deep)"><small>Leadership</small><b>Prefect, Christ University</b><span>2025, BAJE, Christ University</span></div></div></section> <section><h2>Education</h2><div class="edu"><div class="stamp s2 cu" style="--c:#f6efe0;--r:-3deg"><img src="img/logos/christ.png" alt="Christ University seal"></div><div><span class="yr">2025 - Present</span><h3>Christ University</h3><div class="rl">B.A. Journalism, Digital Media and English Literature, Bengaluru</div><div class="gp">GPA 3.56 / 4.0</div></div></div><div class="edu"><div class="stamp s2 cu mc" style="--c:#f6efe0;--r:-2deg"><img src="img/logos/mountcarmel.png" alt="Mount Carmel PU College crest"></div><div><span class="yr">2023 - 2025</span><h3>Mount Carmel PU College</h3><div class="rl">Humanities, 12th boards: 95.83%, Distinction</div></div></div><div class="edu"><div class="stamp s2 cu nb" style="--c:#f6efe0;--r:2deg"><img src="img/logos/newbaldwin.png" alt="New Baldwin International School logo"></div><div><span class="yr">2023</span><h3>New Baldwin International School (ICSE)</h3><div class="rl">10th boards: 97.2%</div></div></div></section> <section><h2>What I Bring <i>Skills</i></h2><div class="sk"><div><h4>Reporting &amp; editorial</h4><span>News &amp; feature writing</span><span>Research &amp; fact-checking</span><span>Interviewing &amp; reporting</span><span>Explainer writing</span><span>Editing &amp; proofreading</span><span>Editorial storytelling</span></div><div><h4>Brand &amp; digital</h4><span>Content strategy</span><span>Digital marketing</span><span>Brand communication</span><span>Social media management</span><span>Campaign development</span><span>Community building</span></div><div><h4>On mic</h4><span>Hosting &amp; anchoring</span><span>Public speaking</span><span>Event moderation</span><span>Presentation &amp; communication</span></div></div></section>
 <section><h2>The Little Things <i>Facts</i></h2><div class="fc"><div><small>Based in</small><b>Bengaluru</b></div><div><small>Roots</small><b>Kolkata</b></div><div><small>Languages</small><b>Bengali<br>English<br>Hindi<br>Spanish</b></div><div><small>Off the clock</small><b>Crocheting<br>Swimming</b><em class="fcap">(the thread on this site is mine!)</em></div></div></section></main></div>
 <div class="cta"><h2>Working on a story?</h2><p>Say hi. I'd love to hear about it.</p><button id="abcta">Get in touch</button></div>
 <footer class="col"><div class="cr"><span class="rl2"></span><b>Colophon</b><span class="rl2"></span></div><div class="c1">&copy; 2026 Anjita Das</div><div class="c2">Set in Bengaluru &middot; <span id="ist">IST</span></div><nav><a href="https://www.linkedin.com/in/anjita-das-a25554359" target="_blank" rel="noopener">LinkedIn</a><i>&#10022;</i><a href="mailto:anjitadas468@gmail.com">Email</a><i>&#10022;</i><a href="#top" onclick="return (function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(function(){if(window.scrollY>0)window.scrollTo(0,0)},1200);return false})()">Back to top &uarr;</a></nav><div class="pt sgn"><span class="sgt">Every word, pixel and stitch put together with care by</span><div id="sgsvg" role="img" aria-label="Anjita"></div></div></footer></div><script>
-(function(){
-function sc(){const W=document.documentElement.clientWidth,mob=W<700;return{W,mob,H:mob?300:360,s:mob?.76:1}}
-function lxpos(){const yb=document.getElementById('yb'),r=yb.getBoundingClientRect(),S=sc();return S.mob?S.W-50:r.left+r.width/2+55}
-window.__sc=sc;window.__lx=lxpos;
-function drawShoreSun(width,horizon,mobile,clipId){
- const x=width*(mobile?.62:.64),r=mobile?33:48,y=horizon-(mobile?6:9);
- const color='#E8B4BC';
- const disc=`<g class="shore-sun" clip-path="url(#${clipId})">
-  <circle class="sun-disc" cx="${x}" cy="${y}" r="${r}" fill="${color}"/>
-  <path d="M${x-r*.78} ${y-r*.46} A${r*.88} ${r*.88} 0 0 1 ${x+r*.39} ${y-r*.79}" stroke="#fff5f6" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".8"/>
-  <path d="M${x-r*.7} ${horizon-7} Q${x-r*.25} ${horizon-9} ${x+r*.25} ${horizon-7} T${x+r*.81} ${horizon-7}" stroke="#c88b99" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>
- </g>`;
- const widths=[.86,.72,.58,.44,.27],drifts=[-.05,.08,-.03,.12,-.08];
- const reflection=widths.map((scale,i)=>{
-   const half=r*scale,center=x+r*drifts[i],row=horizon+8+i*(mobile?7:9);
-   return `<path class="shim sun-reflection" style="animation-delay:${-i*.43}s" d="M${center-half} ${row} Q${center-half*.43} ${row-1.5} ${center} ${row} T${center+half} ${row+.2}" fill="none" stroke="${color}" stroke-width="${Math.max(1.5,3.1-i*.35)}" stroke-linecap="round" opacity="${.85-i*.09}"/>`;
- }).join('');
- return{x,r,disc,reflection};
-}
-window.__drawShoreSun=drawShoreSun;
-function build(){const sh=document.getElementById('shore');if(!sh)return;const S=sc(),W=S.W,H=S.H,LX=lxpos();sh.style.height=H+'px';
-const hy=Math.round(H*.34),shoreY=H-46,mt=H-74,dy=shoreY-hy-14;
-let wave=(y,n)=>{let d='M-40 '+y;d+=' q17.5 -6 35 0';for(let i=0;i<n;i++)d+=' t35 0';return d};
-const nW=Math.ceil((W+160)/35);
-let rows='';for(let k=0;k<8;k++){rows+=`<g class="wv" style="animation-delay:${(-k*0.6).toFixed(2)}s;--dy:${dy}px"><path d="${wave(hy+8,nW)}" fill="none" stroke="#fbf7ea" stroke-width="2.6" stroke-linecap="round"/></g>`}
-let faint='';for(let k=1;k<7;k++){const y=hy+k*(shoreY-hy)/7;faint+=`<path class="fw" style="animation-delay:${-k*.3}s" d="${wave(y,nW)}" fill="none" stroke="#fbf7ea" stroke-opacity=".22" stroke-width="1.2"/>`}
-const sun=drawShoreSun(W,hy,S.mob,'sky');
-const bx=S.mob?W*.30:W*.34,by=hy+(shoreY-hy)*.5,bs=S.mob?.95:1.3;
-const hb=S.mob?118:170;
-const sand=`M0 ${H} L0 ${shoreY} L${LX-hb-20} ${shoreY} C${LX-hb*.5} ${shoreY} ${LX-hb*.45} ${mt} ${LX} ${mt} C${LX+hb*.45} ${mt} ${LX+hb*.5} ${shoreY} ${LX+hb+20} ${shoreY} L${W} ${shoreY} L${W} ${H} Z`;
-let foam='M-40 '+(shoreY+1);foam+=' q17.5 -5 35 0';for(let i=0;i<nW;i++)foam+=' t35 0';
-let dots='';for(let i=0;i<70;i++){const x=(i*97)%W,y=shoreY+6+((i*53)%(H-shoreY-8));dots+=`<circle cx="${x}" cy="${y}" r="1" fill="#c9b08a" opacity=".5"/>`}
-
-const boat=`<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${bs})"><ellipse cx="0" cy="6" rx="64" ry="6" fill="#fbf7ea" opacity=".22"/><g class="boat"><g transform="translate(-75,-114)">
-<polygon points="75,-16 14,62 75,62" fill="#efe8d6"/><polygon points="75,-16 14,62 75,62" fill="url(#np)" opacity=".8"/>
-<polygon points="75,-16 136,62 75,62" fill="#ddd4be"/><polygon points="75,-16 136,62 75,62" fill="url(#np)" opacity=".7"/>
-<g clip-path="url(#cL)"><rect x="14" y="24" width="62" height="12" fill="#efe8d6"/><rect x="14" y="25" width="62" height="9.5" fill="#2f2b27"/><text x="52" y="32.6" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="5.4" letter-spacing=".2" fill="#f3ecda">THE DAILY</text><rect x="14" y="36.5" width="62" height=".8" fill="#2f2b27"/><text x="52" y="43.4" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" letter-spacing=".4" fill="#4a443c">VOL. I · NO. 1</text><rect x="14" y="45" width="62" height=".8" fill="#2f2b27"/><rect x="20" y="48" width="25" height="13" fill="#b9b19c"/><path d="M20 61l7-8 4 4 5-6 9 10z" fill="#6f6859"/><circle cx="26" cy="52" r="2" fill="#efe8d6" opacity=".8"/><rect x="20" y="49" width="25" height="12" fill="none" stroke="#2f2b27" stroke-width=".5"/><rect x="47" y="48" width="1" height="14" fill="#8c8576" opacity=".6"/></g>
-<g clip-path="url(#cR)"><rect x="82" y="2" width="44" height="2.6" fill="#2f2b27"/><rect x="82" y="7" width="38" height="2.6" fill="#2f2b27"/><rect x="82" y="12" width="28" height="2.6" fill="#2f2b27"/><rect x="82" y="17.6" width="54" height=".7" fill="#2f2b27"/><rect x="108" y="22" width="26" height="15" fill="#b3ab96"/><path d="M108 37l6-8 4 4 5-6 11 10z" fill="#6a6355"/><rect x="108" y="22" width="26" height="15" fill="none" stroke="#2f2b27" stroke-width=".5"/><rect x="82" y="40" width="20" height="1" fill="#2f2b27" opacity=".7"/><rect x="82" y="44" width="20" height="1" fill="#2f2b27" opacity=".7"/></g>
-<polygon points="75,-16 136,62 75,62" fill="#6a5a46" opacity=".12"/>
-<polygon points="75,-16 14,62 75,62" fill="url(#yl)"/><polygon points="75,-16 136,62 75,62" fill="url(#yl)"/>
-<polygon points="4,62 146,62 138,74 12,74" fill="#f1ead8"/><polygon points="4,62 146,62 138,74 12,74" fill="url(#np)" opacity=".7"/>
-<polygon points="12,74 138,74 120,98 30,98" fill="#ddd4be"/><polygon points="12,74 138,74 120,98 30,98" fill="url(#np)" opacity=".75"/><polygon points="75,74 138,74 120,98 75,98" fill="#5b4a38" opacity=".13"/>
-<polygon points="12,74 138,74 120,98 30,98" fill="url(#yl)"/>
-<g fill="none" stroke="#3a332f" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"><polygon points="75,-16 14,62 136,62"/><line x1="75" y1="-16" x2="75" y2="62"/><polygon points="4,62 146,62 120,98 30,98"/><line x1="12" y1="74" x2="138" y2="74"/><line x1="44" y1="22" x2="106" y2="22" stroke-dasharray="2 2" stroke-opacity=".3"/><line x1="75" y1="62" x2="75" y2="98" stroke-opacity=".3"/><line x1="40" y1="74" x2="52" y2="98" stroke-opacity=".25"/><line x1="110" y1="74" x2="98" y2="98" stroke-opacity=".25"/></g>
-<path d="M0 100 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v8 h-160z" fill="#a5c1bc"/><path d="M0 100 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fbf7ea" stroke-width="1.6" opacity=".8"/></g></g></g>`;
-const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0d4"/><stop offset="1" stop-color="#8fb3b3"/></linearGradient><clipPath id="sky"><rect x="0" y="0" width="${W}" height="${hy}"/></clipPath>
-<pattern id="np" width="9" height="2.6" patternUnits="userSpaceOnUse"><rect x="0" y="0.3" width="7.4" height=".85" fill="#4a443c"/></pattern><radialGradient id="yl" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#d9b86a" stop-opacity="0"/><stop offset="1" stop-color="#c9a24e" stop-opacity=".32"/></radialGradient>
-<clipPath id="cL"><polygon points="75,-16 14,62 75,62"/></clipPath><clipPath id="cR"><polygon points="75,-16 136,62 75,62"/></clipPath></defs>
-${sun.disc}
-<rect x="0" y="${hy}" width="${W}" height="${H-hy}" fill="url(#sea)"/><line x1="0" y1="${hy}" x2="${W}" y2="${hy}" stroke="#fbf7ea" stroke-opacity=".7"/>
-${sun.reflection}${faint}${rows}${boat}
-<path class="foam" d="${foam}" fill="none" stroke="#fbf7ea" stroke-width="3" stroke-linecap="round"/>
-<path d="${sand}" fill="#f2e4cc"/>${dots}
-<ellipse cx="${LX-hb*.55}" cy="${mt+22}" rx="14" ry="8" fill="#d9c3a5"/><ellipse cx="${LX+hb*.5}" cy="${mt+26}" rx="18" ry="9" fill="#cdb593"/><ellipse cx="${LX-hb*.4}" cy="${mt+20}" rx="8" ry="5" fill="#c4ab87"/>
-</svg>`;
-sh.innerHTML=svg}
-window.__buildShore=build;
-addEventListener('load',()=>{build();setTimeout(build,500)});addEventListener('resize',build);document.fonts&&document.fonts.ready.then(build);
-})();
 </script>
 <script>(function(){
 const R=[{"o": "TIES", "t": "Creative Associate", "d": "January 2026 – Present", "logo": "ties", "i": "Driving research-led content and digital communication for one of India's fastest-growing youth-led organisations.", "tags": ["Content", "Research", "Digital Communication"], "b": ["Research and develop compelling content on geopolitics, global affairs and public policy.", "Create campaigns and digital explainers that bring complex global issues to wider audiences.", "Drive content planning and creative direction across the organisation's digital platforms.", "Co-lead multiple TIES initiatives, helping shape their identity, content and growth."], "stat": ["300,000+", "Audience reached through content"]}, {"o": "Sangg", "t": "Brand & Community Associate", "d": "June 2026 – Present", "logo": "sangg", "i": "Building the brand voice and digital presence of a community platform bringing people over 50 together.", "tags": ["Community", "Brand", "Growth"], "b": ["Shape Sangg's brand voice and identity through creative ideas and digital storytelling.", "Create social media content, campaigns and visual narratives that bring the brand to life.", "Plan and coordinate online and offline events for the 50+ community.", "Build meaningful community engagement through interactive experiences, conversations and creative initiatives."], "stat": ["2M+", "Views across social content"]}, {"o": "Forward", "t": "Digital Marketing Intern", "d": "June – November 2026", "logo": "forward", "i": "Drove digital marketing and creative campaigns for an AI-powered career guidance platform.", "tags": ["Marketing", "Brand Development", "Creative Direction"], "b": ["Developed digital marketing campaigns to strengthen the platform's visibility and market presence.", "Conceptualised creative campaigns that connected career guidance with the needs of young audiences.", "Designed social media creatives and visual content to communicate the platform's offerings.", "Worked with the marketing team to bring campaign ideas from concept to execution."]}, {"o": "Cannibals Media", "t": "Digital Marketing Intern", "d": "April – May 2026", "logo": "cannibals", "i": "Managed online brand reputation and strengthened digital brand presence for multiple clients.", "tags": ["ORM", "Digital Marketing", "Brand Reputation"], "b": ["Worked across online reputation management for multiple client accounts.", "Handled review-platform content and supported day-to-day digital reputation activities.", "Gained hands-on experience in managing brand presence across digital review platforms."]}, {"o": "Tare Zameen Foundation", "t": "Content Writing Intern", "d": "March – April 2025", "logo": "tarezameen", "i": "Created content for community-driven initiatives focused on awareness, empowerment and social change.", "tags": ["Content Writing", "Campaign Development", "Women's Empowerment"], "b": ["Developed content for fundraising and community initiatives, supporting campaigns focused on social impact.", "Created data-driven write-ups and campaign narratives around women's empowerment, mentorship and awareness.", "Translated social causes into accessible content for digital outreach and community engagement."]}];
@@ -732,13 +667,7 @@ function yarnStrokeMarkup(d){
 }
 ;(function(){const T=document.getElementById('thread'),t2=document.getElementById('tp2');
 const NS='http://www.w3.org/2000/svg';
-const g1=document.createElementNS(NS,'g');g1.id='lhs';const cols=Array.from({length:7},(_,i)=>i%2?'url(#tower-green)':'url(#tower-white)');
-cols.forEach(c=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill',c);p.setAttribute('opacity','0');p.setAttribute('stroke','#789955');p.setAttribute('stroke-opacity','.24');p.setAttribute('stroke-width','1');g1.appendChild(p)});
-const pl=document.createElementNS(NS,'rect');pl.setAttribute('rx','3');pl.setAttribute('fill','#789c52');pl.setAttribute('opacity','0');g1.appendChild(pl);
-T.insertBefore(g1,document.getElementById('tp'));
-const g2=document.createElementNS(NS,'g');g2.id='lhl';g2.setAttribute('opacity','0');g2.style.display='none';
-g2.innerHTML='<defs><linearGradient id="bmg" x1="1" x2="0"><stop offset="0" stop-color="#fff6d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></linearGradient></defs><g class="beam"><polygon points="-6,-28 -520,-110 -520,50" fill="url(#bmg)"/><polygon points="6,-28 190,-70 190,10" fill="url(#bmg)" opacity=".7"/></g><rect x="-34" y="-6" width="68" height="7" rx="2" fill="#789c52"/><g stroke="#789c52" stroke-width="1.6"><path d="M-32 -14H32" fill="none"/><path d="M-30 -6v-8M-15 -6v-8M0 -6v-8M15 -6v-8M30 -6v-8"/></g><rect x="-20" y="-40" width="40" height="28" fill="#fff8e6" stroke="#789c52" stroke-width="1.6"/><circle cx="0" cy="-26" r="9" fill="#fbe7b5"/><g stroke="#789c52" stroke-width="1.4"><path d="M-7 -40v28M7 -40v28"/></g><path d="M-25 -40Q0 -72 25 -40Z" fill="#789c52" stroke="#658342" stroke-width="1.4"/><circle cx="0" cy="-64" r="3.2" fill="#658342"/>';
-T.appendChild(g2)})();
+})();
 document.body.appendChild(document.getElementById('thread'));const P=document.getElementById('tp'),P2=document.getElementById('tp2'),ball=document.getElementById('ball'),yb=document.getElementById('yb');
 const Q=new URLSearchParams(location.search),FAKE=Q.get('s')!==null&&Q.get('s')!=='';
 function cur(){return FAKE?+Q.get('s'):scrollY}
@@ -750,27 +679,30 @@ const yarn=document.getElementById('nav-yarn'),spool=yarn.getBoundingClientRect(
 const trackX=r.left+r.width/2,sx=spool.left+spool.width/2;
 const sY=Math.max(header.bottom-2,spool.top+spool.height*.92)-(FAKE?s:0);
 const mob=W<700,ex0=mob?W-7:trackX+55;
-const SH=document.getElementById('shore');let f=0,g=0,yT=0,yB=0,LXp=ex0,SS=1,R=14,fOut=9,fIn=0;
+const sea=document.getElementById('endsea'),last=!!sea&&sea.offsetHeight>0&&sea.getBoundingClientRect().top-(FAKE?s:0)<VH+320;
+const SH=last?sea:document.getElementById('shore');let f=0,g=0,yT=0,yB=0,LXp=ex0,SS=1,R=14,fOut=9,fIn=0;
 if(SH&&SH.offsetHeight>0&&!document.body.classList.contains('ab')){const br=SH.getBoundingClientRect(),bt=br.top-(FAKE?s:0),HH=br.height,bb=bt+HH;SS=mob?.76:1;
- f=Math.max(0,Math.min(1,Math.min((VH*.95-bt)/(HH*.9),(bb-VH*.3)/(HH*.7))));
+ f=Math.max(0,Math.min(1,(VH*.95-bt)/(HH*.9)));
  fOut=(bb-VH*.3)/(HH*.7);fIn=Math.max(0,Math.min(1,(VH*.95-bt)/(HH*.9)));g=Math.max(0,Math.min(1,(VH-bt)/(HH*.6)));
- yB=bt+HH-70;yT=yB-250*SS;LXp=mob?W-50:trackX+55}
+ yB=bt+HH-70;yT=yB-250*SS;LXp=mob?W-82:trackX+55;if(last)g=1}
 const ex=ex0+(LXp-ex0)*g;
-const lenN=Math.min(Math.max(30,VH-sY-16),Math.max(14,s*.95+30*Math.min(1,s/25))),len=lenN+((VH-sY-16)-lenN)*g;
+const lenN=Math.min(Math.max(30,VH-sY-16),Math.max(14,s*.95+30*Math.min(1,s/25))),lenF=lenN+((VH-sY-16)-lenN)*g,len=last?Math.max(0,Math.min(lenF,yT+46*SS-sY)):lenF;
 const hwB=46*SS,hwT=26*SS;
 const points=[];const ph=s/140,amp=(mob?3:8)*(1-g);
-let ys=[];for(let y=0;y<=len;){ys.push(y);const ay=sY+y;y+=(f>0&&ay>=yT-4&&ay<=yB+2)?2:10}
+const soft=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+// The rope hangs beside the lighthouse, passes behind it, and comes out at the foot onto the sand.
+const inScene=yB>yT,yIn=yT-90*SS,yJoin=yT+46*SS,yOut=yB-40*SS,yEnd=yB+150*SS;
+const reach=last?Math.min(mob?90:230,Math.max(24,(yJoin-sY)*.55)):inScene?60+170*Math.max(0,Math.min(1,(sY-yEnd)/250)):(mob?90:230);
+let ys=[];for(let y=0;y<=len;){ys.push(y);const ay=sY+y;y+=(inScene&&ay>=yIn-10&&ay<=yEnd+10)?4:10}
 if(ys[ys.length-1]<len)ys.push(len);
-ys.forEach((yy,i)=>{const y=sY+yy;
- const tt=Math.min(1,yy/(mob?90:230)),e=tt*tt*(3-2*tt);
- let x=sx+(ex-sx)*e+amp*Math.sin(ph+y/70)*e+(mob?5:9)*g*Math.sin((y+s)/52)*e;
- let behind=false;
- if(f>0&&y>=yT&&y<=yB){
-  const coil=yarnCoilPosition((y-yT)/(yB-yT),R,hwT+1.5*SS,hwB+1.5*SS,f);
-  x+=(LXp-x)*coil.wrap+coil.offset;
-  behind=coil.behind;
- }
- points.push({x,y,behind});
+ys.forEach(yy=>{const y=sY+yy,sway=(mob?3:7)*Math.sin((y+s)/64);
+ let x;
+ if(last)x=ex0+sway*soft((yIn-y)/250)+(sx-ex0)*soft((y-yIn+250*SS)/(250*SS))+(LXp-sx)*Math.pow(Math.max(0,Math.min(1,(y-yIn)/(yJoin-yIn))),3); // footer: the yarn ends here, tied to the lighthouse
+ else if(!inScene||y>=yEnd)x=ex0+sway*(inScene?soft((y-yEnd)/90):1);
+ else if(y<yOut)x=sx+sway*soft((yIn-y)/90)+(LXp-sx)*Math.pow(Math.max(0,Math.min(1,(y-yIn)/(yJoin-yIn))),3);
+ else{const u=(y-yOut)/(yEnd-yOut);x=LXp+(ex0-LXp)*soft(u)+(mob?40:80)*Math.pow(Math.sin(Math.PI*Math.pow(u,.62)),2)}
+ x=sx+(x-sx)*soft(yy/reach);
+ points.push({x,y,behind:false});
 });
 const {d,front,back,length:threadLength}=yarnPathSegments(points);
  // The ball unwinds with scroll travel and the extra length used by thread bends.
@@ -781,15 +713,6 @@ const {d,front,back,length:threadLength}=yarnPathSegments(points);
  P2.setAttribute('stroke-dashoffset',twistOffset.toFixed(2));
  document.getElementById('thread-back-twist').setAttribute('stroke-dashoffset',twistOffset.toFixed(2));
  yarn.style.setProperty('--yarn-twist',twistOffset.toFixed(2)+'px');
- const footerStitch=document.getElementById('ey2');
- if(footerStitch)footerStitch.setAttribute('stroke-dashoffset',twistOffset.toFixed(2));
- const footerBackStitch=document.getElementById('end-yarn-back-twist');
- if(footerBackStitch)footerBackStitch.setAttribute('stroke-dashoffset',twistOffset.toFixed(2));
-// stripes + lamp
-const LG=document.getElementById('lhs'),LP=document.getElementById('lhl');
-if(LG){const MX=Math.max(0,Math.min(1,(fOut-.1)/.5));const bands=7;for(let b=0;b<bands;b++){const r0=b*2,t0=r0/R,t1=(r0+2)/R,y0=yT+t0*(yB-yT),y1=yT+t1*(yB-yT),w0=hwT+(hwB-hwT)*t0,w1=hwT+(hwB-hwT)*t1,fr=Math.max(0,Math.min(1,fIn*(R+4)-(r0+1)))*MX;const el=LG.children[b];el.setAttribute('d','M'+(LXp-w0)+' '+y0+'L'+(LXp+w0)+' '+y0+'L'+(LXp+w1)+' '+y1+'L'+(LXp-w1)+' '+y1+'Z');el.setAttribute('opacity',fr.toFixed(2))}
- const pl=LG.children[bands];pl.setAttribute('x',LXp-hwB-8*SS);pl.setAttribute('y',yB-2);pl.setAttribute('width',2*hwB+16*SS);pl.setAttribute('height',9*SS);pl.setAttribute('opacity',(Math.max(0,Math.min(1,fIn*3))*MX).toFixed(2));
- const lo=Math.max(0,Math.min(1,fIn*(R+4)/2))*MX;LP.setAttribute('transform','translate('+LXp+','+yT+') scale('+SS+')');LP.setAttribute('opacity',lo.toFixed(2));LP.style.display=lo>0?'':'none'}
 P.setAttribute('d',d);
 for(const id of ['thread-front-edge','thread-front-core','tp2'])document.getElementById(id).setAttribute('d',front);
 for(const id of ['thread-back-edge','thread-back-core','thread-back-twist'])document.getElementById(id).setAttribute('d',back);
@@ -957,46 +880,6 @@ function unbound(){show('<div class="am"><span>Headline piece</span><span>unboun
 document.querySelectorAll('.mz').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='u')unbound();else if(k=='s')window.open('https://preview.shorthand.com/Zp3luNZL6en2fyqC/responsive/desktop','_blank','noopener');else artLink(+k)});
 document.getElementById('gcam').onclick=()=>document.getElementById('reelb').click();document.getElementById('gph').onclick=()=>document.getElementById('digb').click();
 if(/[?&]ub/.test(location.search))unbound()})()</script><style>.ub{display:grid;grid-template-columns:240px 1fr;gap:30px;margin-top:26px;align-items:center}.ubc{position:relative;aspect-ratio:3/4;box-shadow:6px 8px 14px #0004;transform:rotate(-3deg);cursor:pointer}.ubc img{width:100%;height:100%;object-fit:cover;display:block}.ubp{position:absolute;inset:0;background:#ffffff;padding:16px;opacity:0;transition:opacity .4s}.ubc.fl .ubp{opacity:1}.ubp span{font:700 9px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:#005c35;display:block;margin-bottom:10px}.ubp u{display:block;height:8px;background:#11141122;margin-bottom:8px}.ubt h1{margin:0 0 8px}@media(max-width:860px){.ub{grid-template-columns:1fr;gap:20px}.ubc{width:200px;margin:0 auto}}</style><script>(function(){
-const NS='http://www.w3.org/2000/svg',SEA=document.getElementById('endsea'),Q=new URLSearchParams(location.search);
-let G=null,el={},wave={on:false},raf=0;
-function geo(){const W=document.documentElement.clientWidth,mob=W<700,H=mob?390:420,SS=mob?.76:1;
- const hy=Math.round(H*.34),shoreY=H-46,mt=H-74,hb=mob?118:170,LX=mob?W-62:Math.round(W*.7),yB=H-70,yT=yB-250*SS,hwB=46*SS,hwT=26*SS;
- return{W,mob,H,SS,hy,shoreY,mt,hb,LX,yB,yT,hwB,hwT,bx:mob?W*.30:W*.34,by:hy+(shoreY-hy)*.5,bs:mob?.95:1.3}}
-function build(){const band=document.querySelector('#shore svg');if(!band||!band.querySelector('.boat')){setTimeout(build,300);return}
- const g=G=geo(),{W,H,hy,shoreY,mt,hb,LX,SS,mob}=g;SEA.style.height=H+'px';
- const dy=shoreY-hy-14;let wavep=(y,n)=>{let d='M-40 '+y+' q17.5 -6 35 0';for(let i=0;i<n;i++)d+=' t35 0';return d};const nW=Math.ceil((W+160)/35);
- let rows='';for(let k=0;k<8;k++)rows+=`<g class="wv" style="animation-delay:${(-k*.85).toFixed(2)}s;--dy:${dy}px"><path d="${wavep(hy+8,nW)}" fill="none" stroke="#fbf7ea" stroke-width="2.6" stroke-linecap="round"/></g>`;
- let faint='';for(let k=1;k<7;k++){faint+=`<path class="fw" style="animation-delay:${-k*.5}s" d="${wavep(hy+k*(shoreY-hy)/7,nW)}" fill="none" stroke="#fbf7ea" stroke-opacity=".22" stroke-width="1.2"/>`}
- const sun=window.__drawShoreSun(W,hy,mob,'esky2'),sunx=sun.x,sunr=sun.r;
- const sand=`M0 ${H} L0 ${shoreY} L${LX-hb-20} ${shoreY} C${LX-hb*.5} ${shoreY} ${LX-hb*.45} ${mt} ${LX} ${mt} C${LX+hb*.45} ${mt} ${LX+hb*.5} ${shoreY} ${LX+hb+20} ${shoreY} L${W} ${shoreY} L${W} ${H} Z`;
- let foam='M-40 '+(shoreY+1)+' q17.5 -5 35 0';for(let i=0;i<nW;i++)foam+=' t35 0';
- let dots='';for(let i=0;i<70;i++){dots+=`<circle cx="${(i*97)%W}" cy="${shoreY+6+((i*53)%(H-shoreY-8))}" r="1" fill="#c9b08a" opacity=".5"/>`}
- // reuse band boat exactly
- const bandBoat=band.querySelector('.boat').parentNode.cloneNode(true);bandBoat.setAttribute('transform','translate('+g.bx.toFixed(1)+','+g.by.toFixed(1)+') scale('+g.bs+')');const bb=bandBoat.querySelector('.boat');if(bb)bb.removeAttribute('class');
- const lamp=document.getElementById('lhl').innerHTML.split('bmg').join('ebmg');
- const defs=band.querySelector('defs').innerHTML.split('id="sea"').join('id="esea"').split('id="np"').join('id="enp"').split('id="yl"').join('id="eyl"').split('id="sky"').join('id="esky"').split('id="cL"').join('id="ecL"').split('id="cR"').join('id="ecR"').split('#np').join('#enp').split('#yl').join('#eyl').split('#cL').join('#ecL').split('#cR').join('#ecR');
- const boatHtml=bandBoat.outerHTML.split('#np').join('#enp').split('#yl').join('#eyl').split('#cL').join('#ecL').split('#cR').join('#ecR');
- SEA.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}
-<linearGradient id="ewf" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ewm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ewf)"/></mask>
-<mask id="esm" maskUnits="userSpaceOnUse" x="-50" y="-50" width="${W+100}" height="${H+100}"><path id="esmp" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></mask></defs>
-
-<clipPath id="esky2"><rect x="0" y="0" width="${W}" height="${hy}"/></clipPath><rect x="0" y="${hy}" width="${W}" height="${H-hy}" fill="url(#esea)"/><line x1="0" y1="${hy}" x2="${W}" y2="${hy}" stroke="#fbf7ea" stroke-opacity=".7"/>
-${sun.reflection}${faint}${rows}<g id="ewave" mask="url(#ewm)"></g><g id="ebw">${boatHtml}</g>
-<path class="foam" d="${foam}" fill="none" stroke="#fbf7ea" stroke-width="3" stroke-linecap="round"/>
-<path d="${sand}" fill="#f2e4cc"/>${dots}<g id="ewash"></g>
-<ellipse cx="${LX-hb*.55}" cy="${mt+22}" rx="14" ry="8" fill="#d9c3a5"/><ellipse cx="${LX+hb*.5}" cy="${mt+26}" rx="18" ry="9" fill="#cdb593"/><ellipse cx="${LX-hb*.4}" cy="${mt+20}" rx="8" ry="5" fill="#c4ab87"/>
-<defs><linearGradient id="end-tower-white" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="#cdd8b8"/><stop offset=".28" stop-color="#fdfcf4"/><stop offset=".72" stop-color="#f7f8ec"/><stop offset="1" stop-color="#d2dfb9"/></linearGradient><linearGradient id="end-tower-green" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="#a0ba74"/><stop offset=".28" stop-color="#dce8bf"/><stop offset=".72" stop-color="#cfdfad"/><stop offset="1" stop-color="#a0ba74"/></linearGradient></defs><g id="end-yarn-back" mask="url(#esm)"><path id="end-yarn-back-edge" class="yarn-edge"/><path id="end-yarn-back-core" class="yarn-core"/><path id="end-yarn-back-twist" class="yarn-twist"/></g><g id="estr"></g>
-<g id="elamp" opacity="0" transform="translate(${LX},${g.yT}) scale(${SS})">${lamp}</g>
-<g mask="url(#esm)" style="filter:drop-shadow(0 1px 1px rgba(66,109,50,.18))"><path id="ey1" class="yarn-edge"/><path id="end-yarn-core" class="yarn-core"/><path id="ey2" class="yarn-twist"/></g>
-${sun.disc}
-<text x="${sunx-sunr-(mob?12:20)}" y="${mob?hy-sunr-16:hy-8}" text-anchor="end" style="font:italic 600 ${mob?17:19}px 'Cormorant Garamond',serif" fill="#004a2b" opacity="0" id="ecap">Yes, the yarn is crocheted.</text>
-</svg>`;
- // stripes under strand
- const st=SEA.querySelector('#estr');const cols=Array.from({length:7},(_,i)=>i%2?'url(#end-tower-green)':'url(#end-tower-white)');el.bands=[];
- for(let b=0;b<7;b++){const t0=b*2/14,t1=(b+1)*2/14,y0=g.yT+(g.yB-g.yT)*t0,y1=g.yT+(g.yB-g.yT)*t1,w0=g.hwT+(g.hwB-g.hwT)*t0,w1=g.hwT+(g.hwB-g.hwT)*t1;const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${LX-w0} ${y0}L${LX+w0} ${y0}L${LX+w1} ${y1}L${LX-w1} ${y1}Z`);p.setAttribute('fill',cols[b]);p.setAttribute('stroke','#789955');p.setAttribute('stroke-opacity','.24');p.setAttribute('opacity','0');st.appendChild(p);el.bands.push(p)}
- const pl=document.createElementNS(NS,'rect');pl.setAttribute('rx','3');pl.setAttribute('fill','#789c52');pl.setAttribute('x',LX-g.hwB-8*SS);pl.setAttribute('y',g.yB-2);pl.setAttribute('width',2*g.hwB+16*SS);pl.setAttribute('height',9*SS);pl.setAttribute('opacity','0');st.appendChild(pl);el.plank=pl;
- el.y1=SEA.querySelector('#ey1');el.y2=SEA.querySelector('#ey2');el.yCore=SEA.querySelector('#end-yarn-core');el.yBack=[...SEA.querySelectorAll('#end-yarn-back path')];el.smp=SEA.querySelector('#esmp');el.lamp=SEA.querySelector('#elamp');el.cap=SEA.querySelector('#ecap');el.wave=SEA.querySelector('#ewave');el.wash=SEA.querySelector('#ewash');el.bw=SEA.querySelector('#ebw');
- upd()}
 function threadX(targetY){
  const d=document.getElementById('tp')?.getAttribute('d')||'';
  let previous=null;
@@ -1011,63 +894,8 @@ function threadX(targetY){
  }
  return previous?.x??null;
 }
-function strand(xs){
- const g=G,R=14,points=[];
- // Approximate the incoming cubic with samples, then wind the same rounded coil.
- for(let i=0;i<=24;i++){
-  const t=i/24,v=1-t;
-  points.push({x:v*v*v*xs+3*v*v*t*xs+3*v*t*t*g.LX+t*t*t*g.LX,y:3*v*v*t*g.yT*.55+3*v*t*t*g.yT*.45+t*t*t*g.yT,behind:false});
- }
- const height=g.yB-g.yT,steps=Math.max(1,Math.ceil(height/2));
- for(let i=1;i<=steps;i++){
-  const t=i/steps,coil=yarnCoilPosition(t,R,g.hwT+1.5*g.SS,g.hwB+1.5*g.SS,1);
-  points.push({x:g.LX+coil.offset,y:g.yT+height*t,behind:coil.behind});
- }
- return yarnPathSegments(points);
-}
-function ease(t){return t*t*(3-2*t)}
-function upd(){if(!G||!el.y1)return;const r=SEA.getBoundingClientRect(),VH=innerHeight,H=G.H,bt=r.top,bb=bt+H;
- let f=Q.has('end')?1:Math.max(0,Math.min(1,Math.min((VH*.95-bt)/(H*.8),(bb-VH*.25)/(H*.6))));
- {const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(Q.has('end')||rm)G.A=1;else{if(bt>VH+40){G.A=0;G.t0=0}else if(f>.02){if(!G.t0)G.t0=performance.now();G.A=Math.min(1,(performance.now()-G.t0)/5500)}f=Math.min(f,G.A||0);if(f>0&&G.A<1&&!G.raf){G.raf=requestAnimationFrame(()=>{G.raf=0;upd()})}}}
- // thread continuity: the page thread is clipped at the top of the sea and the strand carries on from the same point
- const T=document.getElementById('thread');let xs=G.W-30;
- if(T){if(bt<VH+10&&!document.body.classList.contains('ab')){const tx=threadX(Math.max(0,bt));if(tx!==null)xs=tx;T.style.clipPath='inset(0 0 '+Math.max(0,VH-bt)+'px 0)';}else T.style.clipPath=''}
- const {d,front,back}=strand(xs);el.y1.setAttribute('d',front);el.yCore.setAttribute('d',front);el.y2.setAttribute('d',front);el.yBack.forEach(path=>path.setAttribute('d',back));el.smp.setAttribute('d',d);
- {const me=document.querySelector('#ending .mastE');if(me){me.style.paddingRight='2px';const mr=me.getBoundingClientRect(),tx=threadX(Math.max(0,Math.min(VH,mr.top+mr.height/2)));if(tx!==null&&tx>mr.left+mr.width*.5)me.style.paddingRight=Math.max(2,mr.right-tx+26)+'px'}}
- el.smp.style.strokeDashoffset=(1-f).toFixed(4);
- if(!G.E){const tp=document.createElementNS(NS,'path');tp.setAttribute('d','M'+xs.toFixed(1)+' 0 C'+xs.toFixed(1)+' '+(G.yT*.55).toFixed(1)+' '+G.LX+' '+(G.yT*.45).toFixed(1)+' '+G.LX+' '+G.yT);const a=tp.getTotalLength();const tq=document.createElementNS(NS,'path');tq.setAttribute('d',d);G.E=Math.min(.6,a/tq.getTotalLength())}const E=G.E;el.bands.forEach((p,b)=>{const need=E+(1-E)*((b+1)/7)*.95;p.setAttribute('opacity',Math.max(0,Math.min(1,(f-need)*14)).toFixed(2))});
- el.plank.setAttribute('opacity',Math.max(0,Math.min(1,(f-.93)*20)).toFixed(2));
- el.lamp.setAttribute('opacity',Math.max(0,Math.min(1,(f-E+.02)*14)).toFixed(2));el.cap.setAttribute('opacity',Math.max(0,Math.min(1,(f-.97)*30)).toFixed(2))}
-addEventListener('scroll',upd,{passive:true});
-addEventListener('resize',()=>{build()});
-// ---- wave
-function crestY(x,Y,a,ph){return Y+a*Math.sin(x/95+ph)+a*.5*Math.sin(x/41-ph*1.3)}
-function drawWave(Y,q,ph,alpha,c){const g=G,W=g.W,sp=8;c=c||0;const a=2+q*3,bh=(10+Math.pow(q,1.4)*58)*(1-c);let top='',front='',body='',sc='',spray='';
- const cy=x=>Y+a*Math.sin(x/95+ph)+a*.5*Math.sin(x/41-ph*1.3);
- for(let x=-20;x<=W+20;x+=sp){const yt=cy(x)-bh,yf=cy(x)+2+q*4;top+=(x<-19?'M':'L')+x+' '+yt.toFixed(1);front+=(x<-19?'M':'L')+x+' '+yf.toFixed(1)}
- body=top;for(let x=W+20;x>=-20;x-=sp)body+='L'+x+' '+(cy(x)+2+q*4).toFixed(1);
- // curling lip: foam overhang that grows then falls forward
- const lipH=4+q*16*(1-c*.6);let lip='';for(let x=-20;x<=W+20;x+=sp){const yt=cy(x)-bh;lip+=(x<-19?'M':'L')+x+' '+yt.toFixed(1)}
- for(let x=W+20;x>=-20;x-=sp){const n=.5+.5*Math.sin(x*.21+ph*2);lip+='L'+x+' '+(cy(x)-bh+lipH*(.6+.6*n)+q*6*c).toFixed(1)}
- for(let x=-10;x<=W+10;x+=22){const n=Math.sin(x*12.9898)*.5+.5,r=1+q*2*n;sc+=`<circle cx="${x+n*8}" cy="${(cy(x)+3+q*4).toFixed(1)}" r="${r.toFixed(1)}" fill="#fbf7ea"/>`}
- if(c>0){for(let x=-10;x<=W+10;x+=16){const n=Math.abs(Math.sin(x*7.31)),h=(18+n*34)*4*c*(1-c),dx=(n-.5)*30*c;spray+=`<circle cx="${(x+dx).toFixed(1)}" cy="${(cy(x)-h).toFixed(1)}" r="${(1.4+n*2.4).toFixed(1)}" fill="#fbf7ea" opacity="${(1-c*.7).toFixed(2)}"/>`}}
- el.wave.innerHTML=`<g opacity="${alpha.toFixed(2)}"><path d="${body}Z" fill="#7fa9ac" opacity=".42"/><path d="${front}" fill="none" stroke="#5d8b8f" stroke-opacity=".5" stroke-width="${3+q*5}" stroke-linecap="round"/><path d="${lip}Z" fill="#fbf7ea" opacity=".92"/>${sc}${spray}</g>`}
-function boatPose(Y,t){const g=G,wl=g.by-8*g.bs,d=Y-wl,sg=36*g.bs,gs=Math.exp(-(d*d)/(2*sg*sg));const lift=-gs*11*g.bs,rot=(-d/sg)*gs*6;const ib=Math.sin(t/1150)*1.6,ir=Math.sin(t/1700)*1.1;
- el.bw.setAttribute('transform','translate(0 '+(lift+ib).toFixed(2)+') rotate('+(rot+ir).toFixed(2)+' '+g.bx.toFixed(1)+' '+(g.by+4).toFixed(1)+')')}
-function washDraw(c){const g=G,s=g.shoreY;if(c<=0||c>=1){el.wash.innerHTML='';return}
- const k=Math.sin(c*Math.PI),h=2+k*14;let d='M-10 '+s;for(let x=-10;x<=g.W+10;x+=10)d+=' L'+x+' '+(s-h*(.7+.3*Math.sin(x/37+c*5))).toFixed(1);d+=' L'+(g.W+10)+' '+s+'Z';
- el.wash.innerHTML=`<path d="${d}" fill="#fbf7ea" opacity="${(.78*k).toFixed(2)}"/><path d="M-10 ${s+2} H${g.W+10} V${s+6+k*10} H-10Z" fill="#d9c9a8" opacity="${(.3*k).toFixed(2)}"/>`}
-function loop(t){const g=G;if(!g||!el.bw){raf=requestAnimationFrame(loop);return}
- let Y=-100;
- if(wave.on){const e=t-wave.t0,tot=wave.dur+2200;const q=Math.min(1,e/wave.dur),qe=q*q*(3-2*q)*.35+q*.65;Y=wave.y0+(g.shoreY-wave.y0)*qe;
-  const al=Math.min(1,e/700)*(q>=1?Math.max(0,1-(e-wave.dur)/500):1);
-  if(e<wave.dur+500){drawWave(Y,Math.max(0,Math.min(1,(Y-g.hy)/(g.shoreY-g.hy))),e/900,al,Math.max(0,Math.min(1,(e-wave.dur*.86)/(wave.dur*.14+300))))}else el.wave.innerHTML='';
-  washDraw(Math.min(1,Math.max(0,(e-wave.dur*.92)/2100)));
-  if(e>tot){wave.on=false;el.wave.innerHTML='';washDraw(1)}}
- boatPose(Y,t);raf=requestAnimationFrame(loop)}
-SEA.addEventListener('click',e=>{if(!G)return;const r=SEA.getBoundingClientRect(),y=e.clientY-r.top;const y0=Math.max(G.hy+8,Math.min(y,G.shoreY-120));wave={on:true,t0:performance.now(),y0,dur:Math.max(4800,2800+(G.shoreY-y0)*9)}});
-if(Q.has('wave')){/* preview: freeze a frame */const p=parseFloat(Q.get('wave')),gg=()=>{if(!G||!el.bw){setTimeout(gg,200);return}cancelAnimationFrame(raf);const Y=G.hy+10+(G.shoreY-G.hy-10)*p;drawWave(Y,Math.max(0,Math.min(1,(Y-G.hy)/(G.shoreY-G.hy))),p*3,1,Math.max(0,Math.min(1,(p-.86)/.14)));boatPose(Y,0)};setTimeout(gg,3500)}
-addEventListener('load',()=>{build();setTimeout(build,700);if(!Q.has('wave'))raf=requestAnimationFrame(loop)});document.fonts&&document.fonts.ready.then(build);
+function mast(){const VH=innerHeight,me=document.querySelector('#ending .mastE');if(!me)return;me.style.paddingRight='2px';const mr=me.getBoundingClientRect(),tx=threadX(Math.max(0,Math.min(VH,mr.top+mr.height/2)));if(tx!==null&&tx>mr.left+mr.width*.5)me.style.paddingRight=Math.max(2,mr.right-tx+26)+'px'}
+addEventListener('scroll',mast,{passive:true});addEventListener('resize',mast);addEventListener('load',mast);
 // copy
 const cb=document.getElementById('cpb');cb.addEventListener('click',()=>{const t='anjitadas468@gmail.com',ok=()=>{cb.textContent='Copied';cb.classList.add('ok');setTimeout(()=>{cb.textContent='Copy';cb.classList.remove('ok')},1600)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,ok);else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove();ok()}});
 function ist(){const e=document.getElementById('ist2');if(e)e.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'}ist();setInterval(ist,30000);
@@ -1119,7 +947,7 @@ function ist(){const e=document.getElementById('ist2');if(e)e.textContent=new Da
 <div class="cpan" id="p-b" role="dialog" aria-label="Bookshelf"><div class="ktb"><b>Books I keep going back to</b><button id="b-x" aria-label="Close">&times;</button></div><div class="kbd"><div class="shelfwrap"><div id="sbook"></div><div id="shelf"><div class="kpl"></div></div><div class="kgap"></div></div><div class="kht" id="bhint">Tap a book to take it off the shelf</div></div></div>
 <div class="cpan" id="p-m" role="dialog" aria-label="Marginalia"><div class="ktb"><b>Words that keep me up at night</b><button id="m-x" aria-label="Close">&times;</button></div><div class="kbd"><div id="mgn"><div class="krib"></div><div id="mpage"></div></div><div id="mnav"><button id="mprev" aria-label="Previous page">&larr;</button><button id="mnext" aria-label="Next page">&rarr;</button></div><svg id="mpen" viewBox="0 0 150 14"><path d="M4 7h110l12-4 20 4-20 4-12-4" fill="#a3e635" stroke="#3a332f" stroke-width="1.4" stroke-linejoin="round"/><path d="M126 3l-3 8" stroke="#3a332f" stroke-width="1.2"/><path d="M137 7h9" stroke="#3a332f" stroke-width="2" stroke-linecap="round"/></svg></div></div>
 <div class="cbub" id="bub1">Tap the bookshelf to browse my favourite reads</div><div class="cbub" id="bub2">Words that keep me up at night</div>
-<script src="content/corner.js"></script><script>(function(){
+<script src="content/corner.js"></script><script src="content/shore.js"></script><script>(function(){
 const $=id=>document.getElementById(id),Q=new URLSearchParams(location.search);
 const P={c:$('p-c'),b:$('p-b'),m:$('p-m')},I={c:$('ic-c'),b:$('ic-b'),m:$('ic-m')};
 const availablePanels = Object.keys(P).filter(key => P[key] && I[key]);
@@ -1250,8 +1078,8 @@ document.getElementById('pprev').onclick=()=>{pi=(pi+PP.length-1)%PP.length;pr()
 #art .back{position:fixed;top:14px;left:max(14px,calc(50% - 440px - 7px));z-index:5;background:#ffffff;border:1px solid #a3e635;border-radius:999px;padding:9px 16px;box-shadow:0 4px 12px #11141126}#art .sheet{padding-top:64px}@media(max-width:600px){#art .back{top:10px;left:10px;padding:8px 14px}#art .sheet{padding-top:56px}}
 @media(max-width:600px){.fp{padding:0 12px!important}.yt{font-size:22px}.yin{font-size:16px}.yi{margin-bottom:34px}}
 .ornrule{margin-top:34px}#newsstand{margin-top:52px}
-@media(min-width:701px){#ending{padding-top:80px;-webkit-mask-image:linear-gradient(transparent 0,#000 80px);mask-image:linear-gradient(transparent 0,#000 80px)}}
-@media(max-width:600px){#ending{padding-top:60px!important;-webkit-mask-image:linear-gradient(transparent 0,#000 60px)!important;mask-image:linear-gradient(transparent 0,#000 60px)!important}}
+@media(min-width:701px){#ending{padding-top:80px;background:linear-gradient(transparent 0,var(--forest) 80px)}}
+@media(max-width:600px){#ending{padding-top:60px!important;background:linear-gradient(transparent 0,var(--forest) 60px)}}
 @media(max-width:860px){.pinfo{display:flex!important;flex-direction:column;align-items:flex-start;gap:0}.pinfo #ptit:not([style*="none"]){margin-bottom:14px!important;line-height:1.25!important}.pinfo #pbtn:not([style*="none"]){display:inline-block!important;margin-top:0!important;float:none!important}}
 </style><style>
 #cass{aspect-ratio:auto!important;height:auto!important}
